@@ -1,4 +1,5 @@
 
+
 package com.lablink.server.config;
 
 import java.util.List;
@@ -24,8 +25,21 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/health", "/api/equipment").permitAll()
+
+.requestMatchers(
+    HttpMethod.POST,
+    "/api/ai/recommendations",
+    "/api/ai/chat"
+).permitAll()
+
+                .requestMatchers(
+                    "/api/health",
+                    "/api/equipment"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/ai/recommendations"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());
@@ -40,6 +54,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
             "http://localhost:3000",
+            "http://localhost:3001",
             "http://localhost:3008"
         ));
 

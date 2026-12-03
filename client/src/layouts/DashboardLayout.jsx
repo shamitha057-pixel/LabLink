@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import Icon from '../components/common/Icon.jsx'
 import { APP_ROUTES } from '../constants/navigation.js'
+import AIChatbot from '../components/chat/AIChatbot.jsx'
 
 // Layout for application pages: sidebar on the left, content on the right.
 export default function DashboardLayout() {
@@ -65,6 +66,7 @@ export default function DashboardLayout() {
           <Outlet />
         </main>
       </div>
+      <AIChatbot />
     </div>
   )
 }
